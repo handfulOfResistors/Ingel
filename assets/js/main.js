@@ -12,7 +12,10 @@
  *  7. Interaktivna ploča (Mogućnosti)
  *  8. Proces
  *  9. Forma
- * 10. Pojavljivanje, sjaj, marquee, pokretanje
+ * 10. Pojavljivanje, sjaj, marquee
+ * 11. Modeli proizvoda (opis uz čip, "+N")
+ * 12. Brojači u hero sekciji
+ * 13. Hronologija, pokretanje
  */
 (() => {
   'use strict';
@@ -107,6 +110,7 @@
 
     const setOpen = (open) => {
       hdr.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('menu-open', open);
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Zatvori meni' : 'Otvori meni');
     };
@@ -114,6 +118,10 @@
     $$('a', mnav).forEach((a) => a.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') setOpen(false);
+    });
+    // Meni postoji samo do 960px; pri širenju prozora se zatvara (i otključava skrol).
+    window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
     });
 
     return () => hdr.classList.toggle('is-scrolled', window.scrollY > 8);

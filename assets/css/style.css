@@ -291,6 +291,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   top: var(--hdr-h);
   left: 0;
   right: 0;
+  height: calc(100vh - var(--hdr-h));
+  height: calc(100dvh - var(--hdr-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
@@ -305,7 +312,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: clip-path 0.5s var(--ease);
 }
 .mnav ul { padding: 12px var(--gutter) 28px; }
-.mnav a {
+.mnav li a {
   display: flex;
   align-items: baseline;
   gap: 16px;
@@ -314,7 +321,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: 26px;
   letter-spacing: -0.02em;
 }
-.mnav a span { font: 500 12px var(--mono); color: var(--copper); }
+.mnav li a span { font: 500 12px var(--mono); color: var(--copper); }
+.mnav__foot {
+  display: grid;
+  gap: 4px;
+  padding: 0 var(--gutter) 32px;
+  font: 500 12.5px/1.7 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.mnav__foot a { color: var(--ink-2); }
+html.menu-open { overflow: hidden; }
 
 /* ---------- Lottie pratilac: šina + čip ---------- */
 .rail {
@@ -485,8 +502,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   inset: 0;
   pointer-events: none;
   /* vodovi se gase ispod zaglavlja */
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--hdr-h) + 48px));
-  mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--hdr-h) + 48px));
+  -webkit-mask-image: linear-gradient(180deg, transparent calc(var(--hdr-h) - 6px), #000 calc(var(--hdr-h) + 64px));
+  mask-image: linear-gradient(180deg, transparent calc(var(--hdr-h) - 6px), #000 calc(var(--hdr-h) + 64px));
 }
 .hero__grid {
   position: absolute;
@@ -1108,7 +1125,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--muted);
 }
 .part-card__ref b { color: var(--copper); font-weight: 500; }
-.part-card h3 { margin: 18px 0 12px; font-size: 25px; font-weight: 500; letter-spacing: -0.02em; }
+.part-card h3 { margin: 18px 0 12px; font-size: 25px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 .part-card p { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; }
 
 /* ---------- Proces (svetla "datasheet" tema) ---------- */
@@ -1294,7 +1311,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: transform 0.5s var(--ease);
 }
 .ind:hover .ind__icon { transform: translateY(-3px); }
-.ind h3 { margin: 26px 0 10px; font-size: 20px; font-weight: 500; letter-spacing: -0.015em; }
+.ind h3 { margin: 26px 0 10px; font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; }
 .ind p { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 330px; }
 .ind__wave {
   position: absolute;
@@ -1340,7 +1357,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .sheet__head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 6px 16px;
   padding: 12px 18px;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
@@ -1609,7 +1628,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--copper);
   box-shadow: 0 0 0 8px rgba(var(--copper-rgb), 0.08);
 }
-.cform__done h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
+.cform__done h3 { font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 .cform__done p { color: var(--muted); }
 
 /* ---------- Footer ---------- */
