@@ -5,20 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>INGEL Niš — Projektovanje i proizvodnja profesionalne elektronike</title>
   <meta name="description" content="INGEL d.o.o. iz Niša od 1991. projektuje, proizvodi i servisira profesionalnu elektroniku: program za železnicu, relejne automate, stabilisane izvore napajanja, punjače akumulatora i industrijske automate.">
+  <link rel="canonical" href="https://www.ingel.biz/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sr_RS">
+  <meta property="og:site_name" content="INGEL Niš">
+  <meta property="og:title" content="INGEL Niš — Projektovanje i proizvodnja profesionalne elektronike">
+  <meta property="og:description" content="Od 1991. projektujemo, proizvodimo i servisiramo profesionalnu elektroniku za železnicu, elektroprivredu, javna stambena preduzeća i industriju.">
+  <meta property="og:url" content="https://www.ingel.biz/">
+  <meta property="og:image" content="https://www.ingel.biz/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#07090c">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"INGEL d.o.o.","url":"https://www.ingel.biz/","logo":"https://www.ingel.biz/assets/img/favicon.svg","foundingDate":"1991-02-18","email":"info@ingel.biz","telephone":"+381 18 571 091","address":{"@type":"PostalAddress","streetAddress":"Unska 29","postalCode":"18000","addressLocality":"Niš","addressCountry":"RS"}}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body>
+<body data-page="index">
   <a class="skip" href="#main">Preskoči na sadržaj</a>
 
-  <!-- ================= HEADER ================= -->
+  <!-- @header -->
   <header class="hdr" data-hdr>
     <div class="container hdr__in">
       <a href="#pocetak" class="brand" aria-label="INGEL — početna">
@@ -33,29 +44,92 @@
 
       <nav class="nav" aria-label="Glavna navigacija">
         <ul class="nav__list" data-nav>
-          <li><a href="#proizvodi">Proizvodi</a></li>
-          <li><a href="#tehnologija">Tehnologija</a></li>
-          <li><a href="#proces">Proces</a></li>
+          <li><button class="nav__btn" type="button" aria-expanded="false" aria-controls="mega" data-mega-btn>Proizvodi <i data-icon="chevron-down"></i></button></li>
           <li><a href="#primena">Primena</a></li>
-          <li><a href="#o-firmi">O firmi</a></li>
+          <li><a href="o-firmi.html">O firmi</a></li>
+          <li><a href="katalog-download.html">Katalog</a></li>
         </ul>
       </nav>
 
-      <a class="btn btn--primary btn--sm hdr__cta" href="#kontakt">Kontakt <i data-icon="arrow-right"></i></a>
+      <div class="hdr__tools">
+        <button class="hdr__tool" type="button" data-search-open aria-label="Pretraga proizvoda" title="Pretraga ( / )"><i data-icon="search"></i></button>
+        <button class="hdr__tool" type="button" data-upit-open aria-label="Lista za upit" title="Lista za upit"><i data-icon="list"></i><span class="hdr__badge" data-upit-count hidden>0</span></button>
+        <a class="btn btn--primary btn--sm hdr__cta" href="#kontakt">Kontakt <i data-icon="arrow-right"></i></a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Otvori meni" data-burger>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
 
-      <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Otvori meni" data-burger>
-        <span></span><span></span>
-      </button>
+    <div class="mega" id="mega" data-mega>
+      <div class="container mega__in">
+        <ul class="mega__progs" aria-label="Proizvodni programi">
+            <li><a href="program-za-zeleznicu.html" data-mega-prog="program-za-zeleznicu" class="is-on"><span class="mega__ico"><i data-icon="train"></i></span><span class="mega__txt"><b>Program za železnicu</b><small>07 modela</small></span></a></li>
+            <li><a href="ingelflex.html" data-mega-prog="ingelflex"><span class="mega__ico"><i data-icon="relay"></i></span><span class="mega__txt"><b>Ingelflex relejni automati</b><small>12 funkcija · 22 varijante</small></span></a></li>
+            <li><a href="stabilisani-izvori.html" data-mega-prog="stabilisani-izvori"><span class="mega__ico"><i data-icon="psu"></i></span><span class="mega__txt"><b>Stabilisani izvori za napajanje</b><small>07 modela</small></span></a></li>
+            <li><a href="automatski-punjaci-akumulatora.html" data-mega-prog="automatski-punjaci-akumulatora"><span class="mega__ico"><i data-icon="battery"></i></span><span class="mega__txt"><b>Automatski punjači akumulatora</b><small>06 modela</small></span></a></li>
+            <li><a href="javna-stambena-preduzeca.html" data-mega-prog="javna-stambena-preduzeca"><span class="mega__ico"><i data-icon="building"></i></span><span class="mega__txt"><b>Javna stambena preduzeća</b><small>10 modela</small></span></a></li>
+            <li><a href="industrijski-automati.html" data-mega-prog="industrijski-automati"><span class="mega__ico"><i data-icon="timer"></i></span><span class="mega__txt"><b>Industrijski automati</b><small>19 modela</small></span></a></li>
+            <li><a href="strujna-zastita.html" data-mega-prog="strujna-zastita"><span class="mega__ico"><i data-icon="protect"></i></span><span class="mega__txt"><b>Strujna zaštita</b><small>01 model</small></span></a></li>
+        </ul>
+        <div class="mega__panes">
+            <div class="mega__pane is-on" data-mega-pane="program-za-zeleznicu">
+              <p class="mega__lead">Elektronika za lokomotive i železnički saobraćaj: uređaji budnosti, pretvarači i punjači, termička zaštita, zvučna signalizacija i oprema za ispitivanje.</p>
+              <ul class="mega__models"><li><a href="iaep-96010.html"><b>IAEP-96010</b><span>Automatska elektronska probnica</span></a></li><li><a href="il-rtn-762.html"><b>IL RTN-762</b><span>Elektronsko termo rele</span></a></li><li><a href="pk-lok-7-32.html"><b>PK-LOK 7/32</b><span>Pretvarač napona za klimu lokomotive</span></a></li><li><a href="es-1m.html"><b>ES-1M</b><span>Trotonska sirena</span></a></li><li><a href="apa-lok-200-28.html"><b>APA-LOK 200/28</b><span>Punjenje akumulatora i napajanje potrošača na lokomotivama</span></a></li><li><a href="edb-1m.html"><b>EDB-1M</b><span>Elektronski blok uređaja budnosti</span></a></li><li><a href="gto-11m-coper.html"><b>GTO-11M</b><span>Čoper</span></a></li></ul>
+              <a class="mega__all" href="program-za-zeleznicu.html">Program za železnicu <i data-icon="arrow-right"></i></a>
+            </div>
+            <div class="mega__pane" data-mega-pane="ingelflex">
+              <p class="mega__lead">Relejni automati za sisteme napajanja 72 V i 110 V DC: vremenska, podnaponska, prekostrujna i naponska relea, relejni pojačavači, davači mernih vrednosti i termo relea.</p>
+              <ul class="mega__models"><li><a href="ingelflex.html#if-vremensko-rele"><b>IL TRC 1101</b><span>Vremensko rele</span></a></li><li><a href="ingelflex.html#if-podnaponsko-rele"><b>IL RXUC 1</b><span>Podnaponsko rele</span></a></li><li><a href="ingelflex.html#if-pomocno-rele"><b>IL TER 4101</b><span>Pomoćno rele</span></a></li><li><a href="ingelflex.html#if-diferencijalno-prekostrujno-rele"><b>IL TFI 1221</b><span>Diferencijalno prekostrujno rele</span></a></li><li><a href="ingelflex.html#if-prekostrujno-rele"><b>IL RXIC1</b><span>Prekostrujno rele</span></a></li><li><a href="ingelflex.html#if-naponska-jedinica"><b>IL ZPN 2102X</b><span>Naponska jedinica</span></a></li><li><a href="ingelflex.html#if-relejni-pojacavac"><b>IL ZI 303X</b><span>Relejni pojačavač</span></a></li><li><a href="ingelflex.html#if-naponsko-rele"><b>IL ZU 111X</b><span>Naponsko rele</span></a></li><li><a href="ingelflex.html#if-davac-mernih-vrednosti-napona"><b>IL RYUC 002S</b><span>Davač mernih vrednosti napona</span></a></li><li><a href="ingelflex.html#if-davac-mernih-vrednosti-struja"><b>IL RYIM 004S</b><span>Davač mernih vrednosti struja</span></a></li><li><a href="ingelflex.html#if-elektronsko-termo-rele"><b>IL RTN 761</b><span>Elektronsko termo rele</span></a></li><li><a href="ingelflex.html#if-prigusni-clan"><b>IL RXTDA 1</b><span>Prigušni član</span></a></li></ul>
+              <a class="mega__all" href="ingelflex.html">Ingelflex relejni automati <i data-icon="arrow-right"></i></a>
+            </div>
+            <div class="mega__pane" data-mega-pane="stabilisani-izvori">
+              <p class="mega__lead">Laboratorijski izvori stabilisanog jednosmernog napona vrlo visoke i srednje klase i DC-DC konvertori velike snage u SMPS tehnologiji.</p>
+              <ul class="mega__models"><li><a href="ilsi-8716.html"><b>ILSI-8716</b><span>Tri nezavisna izvora, vrlo visoka laboratorijska klasa</span></a></li><li><a href="ilsi-8717.html"><b>ILSI-8717</b><span>Tri nezavisna izvora, digitalni pokazivači V i A</span></a></li><li><a href="ilsi-8750d.html"><b>ILSI-8750 D</b><span>Dva nezavisna izvora, vrlo visoka laboratorijska klasa</span></a></li><li><a href="ilsi-8752d.html"><b>ILSI-8752 D</b><span>Dva nezavisna izvora, pokazivači V i A za svaki izvor</span></a></li><li><a href="si-05.html"><b>SI-05</b><span>Srednja laboratorijska klasa · 0–12 V</span></a></li><li><a href="si-06.html"><b>SI-06</b><span>Srednja laboratorijska klasa · 0–30 V</span></a></li><li><a href="dc-dc-1200w-konvertor.html"><b>DC-DC 1200 W</b><span>SMPS konvertor velike snage</span></a></li></ul>
+              <a class="mega__all" href="stabilisani-izvori.html">Stabilisani izvori za napajanje <i data-icon="arrow-right"></i></a>
+            </div>
+            <div class="mega__pane" data-mega-pane="automatski-punjaci-akumulatora">
+              <p class="mega__lead">Automatski i brzi punjači akumulatora i akumulatorskih baterija i sistemi rezervnog napajanja za objekte koji ne smeju da ostanu bez napona.</p>
+              <ul class="mega__models"><li><a href="apa-150.html"><b>APA-150</b><span>Automatski sistem rezervnog napajanja</span></a></li><li><a href="apa-154.html"><b>APA-154</b><span>Punjač za viljuškare i elektrokolica</span></a></li><li><a href="apa-12.html"><b>APA-12</b><span>Automatski punjač akumulatora 12 V</span></a></li><li><a href="apa-24.html"><b>APA-24</b><span>Automatski punjač akumulatora 24 V</span></a></li><li><a href="apa-110.html"><b>APA-110</b><span>Automatski punjač akumulatora 110 V</span></a></li><li><a href="biap-aku.html"><b>BIAP-AKU</b><span>Brzi punjač akumulatora i akumulatorskih baterija</span></a></li></ul>
+              <a class="mega__all" href="automatski-punjaci-akumulatora.html">Automatski punjači akumulatora <i data-icon="arrow-right"></i></a>
+            </div>
+            <div class="mega__pane" data-mega-pane="javna-stambena-preduzeca">
+              <p class="mega__lead">Vremenska relea, fazna i termička zaštita, kartice za liftovska postrojenja i stepenišni automati za instalacije stambenih zgrada.</p>
+              <ul class="mega__models"><li><a href="evr-10l.html"><b>EVR-10 L</b><span>Elektronsko vremensko rele</span></a></li><li><a href="evr-il.html"><b>EVR-IL</b><span>Elektronsko vremensko rele</span></a></li><li><a href="evr-il2.html"><b>EVR-IL 2</b><span>Elektronsko vremensko rele</span></a></li><li><a href="daf-94l.html"><b>DAF-94 L</b><span>Detektor asimetrije i prisustva faza</span></a></li><li><a href="tzr-220l.html"><b>TZR-220 L</b><span>Temperaturno zaštitno rele</span></a></li><li><a href="kvrtz-01.html"><b>KVRTZ-01</b><span>Kartica vremenskog relea i termičke zaštite</span></a></li><li><a href="kfzvr.html"><b>KFZVR</b><span>Kartica fazne zaštite i vremenskog relea</span></a></li><li><a href="sa-920.html"><b>SA-920</b><span>Stepenišni automat</span></a></li><li><a href="sa-911.html"><b>SA-911</b><span>Stepenišni automat</span></a></li><li><a href="sa-912.html"><b>SA-912</b><span>Stepenišni automat</span></a></li></ul>
+              <a class="mega__all" href="javna-stambena-preduzeca.html">Javna stambena preduzeća <i data-icon="arrow-right"></i></a>
+            </div>
+            <div class="mega__pane" data-mega-pane="industrijski-automati">
+              <p class="mega__lead">Mikroprocesorski i elektronski vremenski automati, detektori faza, nivometri, foto relea, zaštite od podnapona i nadnapona, digitalni brojači i relea za upravljanje motorima.</p>
+              <ul class="mega__models"><li><a href="mc-vr.html"><b>MC-VR</b><span>Mikroprocesorsko vremensko rele</span></a></li><li><a href="mc-vt.html"><b>MC-VT</b><span>Mikroprocesorski vremenski takter</span></a></li><li><a href="mc-u.html"><b>MC-U</b><span>Mikroprocesorski univerzalni vremenski automat</span></a></li><li><a href="evr.html"><b>EVR</b><span>Familija vremenskih relea</span></a></li><li><a href="evt.html"><b>EVT</b><span>Familija vremenskih taktera</span></a></li><li><a href="devt.html"><b>DEVT</b><span>Familija digitalnih vremenskih taktera</span></a></li><li><a href="irt.html"><b>IRT</b><span>Familija vremenskih relea u kućištu IRT-8pin</span></a></li><li><a href="devr.html"><b>DEVR</b><span>Familija digitalnih vremenskih relea</span></a></li><li><a href="enm.html"><b>ENM</b><span>Elektronski nivometar tečnosti</span></a></li><li><a href="efr.html"><b>EFR</b><span>Elektronsko foto rele</span></a></li><li><a href="drf.html"><b>DRF</b><span>Detektor redosleda faza</span></a></li><li><a href="daf.html"><b>DAF</b><span>Detektor asimetrije i prisustva faza</span></a></li><li><a href="tzr.html"><b>TZR</b><span>Temperaturno zaštitno rele</span></a></li><li><a href="pr.html"><b>PR</b><span>Zaštita uređaja od podnapona</span></a></li><li><a href="nr.html"><b>NR</b><span>Zaštita uređaja od nadnapona</span></a></li><li><a href="sa-920.html"><b>SA-920</b><span>Stepenišni automat</span></a></li><li><a href="dbf-53.html"><b>DBF-53</b><span>Digitalni industrijski brojač</span></a></li><li><a href="rzt.html"><b>RZT</b><span>Rele zvezda-trougao</span></a></li><li><a href="rdk.html"><b>RDK</b><span>Rele dvoručne komande</span></a></li></ul>
+              <a class="mega__all" href="industrijski-automati.html">Industrijski automati <i data-icon="arrow-right"></i></a>
+            </div>
+            <div class="mega__pane" data-mega-pane="strujna-zastita">
+              <p class="mega__lead">Zaštita trofazne mreže niskog napona od dugotrajnog preopterećenja ili kratkog spoja.</p>
+              <ul class="mega__models"><li><a href="ir-1.html"><b>IR-1</b><span>Zaštita trofazne mreže niskog napona</span></a></li></ul>
+              <a class="mega__all" href="strujna-zastita.html">Strujna zaštita <i data-icon="arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="mega__side">
+          <a class="mega__card" href="proizvodi.html"><i data-icon="grid"></i><b>Svi proizvodi</b><small>61 stavki · pretraga i filteri</small></a>
+          <a class="mega__card" href="katalog-download.html"><i data-icon="doc"></i><b>Katalog u PDF-u</b><small>Ceo program na dve strane</small></a>
+          <button class="mega__search" type="button" data-search-open><i data-icon="search"></i>Brza pretraga <kbd>/</kbd></button>
+        </div>
+      </div>
     </div>
 
     <div class="mnav" id="mnav" data-mnav>
       <ul>
-        <li><a href="#proizvodi"><span>01</span>Proizvodi</a></li>
-        <li><a href="#tehnologija"><span>02</span>Tehnologija</a></li>
-        <li><a href="#proces"><span>03</span>Proces</a></li>
-        <li><a href="#primena"><span>04</span>Primena</a></li>
-        <li><a href="#o-firmi"><span>05</span>O firmi</a></li>
-        <li><a href="#kontakt"><span>06</span>Kontakt</a></li>
+        <li class="mnav__group">
+          <button type="button" aria-expanded="false" aria-controls="mnav-prog" data-mnav-toggle><span>01</span>Proizvodi<i data-icon="chevron-down"></i></button>
+          <ul class="mnav__sub" id="mnav-prog" hidden>
+            <li><a href="program-za-zeleznicu.html"><i data-icon="train"></i>Program za železnicu</a></li><li><a href="ingelflex.html"><i data-icon="relay"></i>Ingelflex relejni automati</a></li><li><a href="stabilisani-izvori.html"><i data-icon="psu"></i>Stabilisani izvori za napajanje</a></li><li><a href="automatski-punjaci-akumulatora.html"><i data-icon="battery"></i>Automatski punjači akumulatora</a></li><li><a href="javna-stambena-preduzeca.html"><i data-icon="building"></i>Javna stambena preduzeća</a></li><li><a href="industrijski-automati.html"><i data-icon="timer"></i>Industrijski automati</a></li><li><a href="strujna-zastita.html"><i data-icon="protect"></i>Strujna zaštita</a></li>
+            <li><a href="proizvodi.html"><i data-icon="grid"></i>Svi proizvodi</a></li>
+          </ul>
+        </li>
+        <li><a href="#primena"><span>02</span>Primena</a></li>
+        <li><a href="o-firmi.html"><span>03</span>O firmi</a></li>
+        <li><a href="katalog-download.html"><span>04</span>Katalog</a></li>
+        <li><a href="#kontakt"><span>05</span>Kontakt</a></li>
       </ul>
       <div class="mnav__foot">
         <a href="tel:+38118571091">018/571-091</a>
@@ -64,21 +138,23 @@
       </div>
     </div>
   </header>
+  <!-- /@header -->
 
-  <!-- ================= LOTTIE PRATILAC (čip koji prati skrol) ================= -->
+  <!-- @chip -->
   <div class="rail" data-rail-el aria-hidden="true">
     <div class="rail__track"><div class="rail__fill" data-rail-fill></div></div>
     <ol class="rail__nodes" data-rail-nodes></ol>
   </div>
 
-  <button class="chip" type="button" data-chip aria-label="Pređite na proizvode">
+  <button class="chip" type="button" data-chip aria-label="Nazad na vrh">
     <svg class="chip__ring" viewBox="0 0 64 64" aria-hidden="true">
       <circle cx="32" cy="32" r="30" pathLength="1"/>
       <circle class="chip__ring-fill" cx="32" cy="32" r="30" pathLength="1" data-chip-ring/>
     </svg>
     <span class="chip__lottie" data-chip-lottie></span>
-    <span class="chip__label" data-chip-label>Početak</span>
+    <span class="chip__label" data-chip-label></span>
   </button>
+  <!-- /@chip -->
 
   <main id="main">
 
@@ -98,7 +174,7 @@
           <p class="hero__lead" data-reveal>INGEL već više od tri decenije projektuje, proizvodi i servisira sopstvene elektronske uređaje za železnicu, elektroprivredu, javna stambena preduzeća i industriju, po svetskim standardima i uz sertifikat kvaliteta ISO&nbsp;9001.</p>
           <div class="hero__ctas" data-reveal>
             <a class="btn btn--primary" href="#proizvodi">Proizvodni program <i data-icon="arrow-right"></i></a>
-            <a class="btn btn--ghost" href="#kontakt">Kontakt</a>
+            <a class="btn btn--ghost" href="proizvodi.html">Katalog proizvoda</a>
           </div>
           <dl class="hero__stats" data-reveal>
             <div><dt>Osnovan</dt><dd>1991</dd></div>
@@ -152,127 +228,128 @@
           <p class="sec-idx" data-reveal><span>01</span>Proizvodni program</p>
           <h2 class="sec-title" data-reveal>Sopstveni uređaji <span class="muted">za železnicu, energetiku i industriju.</span></h2>
           <p class="sec-lead" data-reveal>INGEL se bavi isključivo projektovanjem i proizvodnjom sopstvenih elektronskih uređaja. Pređite preko oznake modela ili je dodirnite da vidite čemu služi.</p>
+          <a class="svc__link" href="proizvodi.html" data-reveal>Ceo katalog sa pretragom <i data-icon="arrow-right"></i></a>
         </header>
 
         <div class="svc-grid">
           <article class="svc glow" data-reveal>
             <div class="svc__top"><span class="svc__icon"><i data-icon="train"></i></span><span class="svc__code">07 modela</span></div>
-            <h3>Program za železnicu</h3>
+            <h3><a class="svc__title" href="program-za-zeleznicu.html">Program za železnicu<i data-icon="arrow-right"></i></a></h3>
             <p>Kompletan program elektronike za lokomotive i železnički saobraćaj: pretvarači, punjači, zaštita i signalizacija.</p>
             <p class="svc__award"><i data-icon="medal"></i>Velika zlatna medalja · Novi Sad 1996.</p>
             <ul class="models" data-models>
-              <li data-name="Automatska elektronska probnica">IAEP-96010</li>
-              <li data-name="Elektronsko termo rele">IL RTN-762</li>
-              <li data-name="Pretvarač napona za klimu lokomotive">PK-LOK 7/32</li>
-              <li data-name="Trotonska sirena">ES-1M</li>
-              <li data-name="Punjenje akumulatora i napajanje potrošača na lokomotivama">APA-LOK 200/28</li>
-              <li data-name="Elektronski blok uređaja budnosti">EDB-1M</li>
-              <li data-name="Čoper">GTO-11M</li>
+              <li data-name="Automatska elektronska probnica"><a href="iaep-96010.html">IAEP-96010</a></li>
+              <li data-name="Elektronsko termo rele"><a href="il-rtn-762.html">IL RTN-762</a></li>
+              <li data-name="Pretvarač napona za klimu lokomotive"><a href="pk-lok-7-32.html">PK-LOK 7/32</a></li>
+              <li data-name="Trotonska sirena"><a href="es-1m.html">ES-1M</a></li>
+              <li data-name="Punjenje akumulatora i napajanje potrošača na lokomotivama"><a href="apa-lok-200-28.html">APA-LOK 200/28</a></li>
+              <li data-name="Elektronski blok uređaja budnosti"><a href="edb-1m.html">EDB-1M</a></li>
+              <li data-name="Čoper"><a href="gto-11m-coper.html">GTO-11M</a></li>
             </ul>
           </article>
 
           <article class="svc glow" data-reveal>
-            <div class="svc__top"><span class="svc__icon"><i data-icon="relay"></i></span><span class="svc__code">11 familija</span></div>
-            <h3>Ingelflex relejni automati</h3>
+            <div class="svc__top"><span class="svc__icon"><i data-icon="relay"></i></span><span class="svc__code">12 funkcija</span></div>
+            <h3><a class="svc__title" href="ingelflex.html">Ingelflex relejni automati<i data-icon="arrow-right"></i></a></h3>
             <p>Relejni automati za 72 V i 110 V DC: vremenska, podnaponska, prekostrujna i naponska relea, relejni pojačavači i davači mernih vrednosti.</p>
             <ul class="models" data-models>
-              <li data-name="Vremensko rele · 0,05–300 s">IL TRC 1101</li>
-              <li data-name="Podnaponsko rele">IL RXUC 1</li>
-              <li data-name="Pomoćno rele">IL TER 4101</li>
-              <li data-name="Diferencijalno prekostrujno rele">IL TFI 1221</li>
-              <li data-name="Prekostrujno rele">IL RXIC1</li>
-              <li data-name="Naponska jedinica">IL ZPN 2102X</li>
-              <li data-name="Relejni pojačavač">IL ZI 303X</li>
-              <li data-name="Naponsko rele">IL ZU 111X</li>
-              <li data-name="Davač mernih vrednosti napona">IL RYUC 002S</li>
-              <li data-name="Davač mernih vrednosti struja">IL RYIM 004S</li>
-              <li data-name="Elektronsko termo rele">IL RTN 761</li>
-              <li data-name="Prigušni član">IL RXTDA 1</li>
+              <li data-name="Vremensko rele · 0,05–300 s"><a href="ingelflex.html#if-vremensko-rele">IL TRC 1101</a></li>
+              <li data-name="Podnaponsko rele"><a href="ingelflex.html#if-podnaponsko-rele">IL RXUC 1</a></li>
+              <li data-name="Pomoćno rele"><a href="ingelflex.html#if-pomocno-rele">IL TER 4101</a></li>
+              <li data-name="Diferencijalno prekostrujno rele"><a href="ingelflex.html#if-diferencijalno-prekostrujno-rele">IL TFI 1221</a></li>
+              <li data-name="Prekostrujno rele"><a href="ingelflex.html#if-prekostrujno-rele">IL RXIC1</a></li>
+              <li data-name="Naponska jedinica"><a href="ingelflex.html#if-naponska-jedinica">IL ZPN 2102X</a></li>
+              <li data-name="Relejni pojačavač"><a href="ingelflex.html#if-relejni-pojacavac">IL ZI 303X</a></li>
+              <li data-name="Naponsko rele"><a href="ingelflex.html#if-naponsko-rele">IL ZU 111X</a></li>
+              <li data-name="Davač mernih vrednosti napona"><a href="ingelflex.html#if-davac-mernih-vrednosti-napona">IL RYUC 002S</a></li>
+              <li data-name="Davač mernih vrednosti struja"><a href="ingelflex.html#if-davac-mernih-vrednosti-struja">IL RYIM 004S</a></li>
+              <li data-name="Elektronsko termo rele"><a href="ingelflex.html#if-elektronsko-termo-rele">IL RTN 761</a></li>
+              <li data-name="Prigušni član"><a href="ingelflex.html#if-prigusni-clan">IL RXTDA 1</a></li>
             </ul>
           </article>
 
           <article class="svc glow" data-reveal>
             <div class="svc__top"><span class="svc__icon"><i data-icon="psu"></i></span><span class="svc__code">07 modela</span></div>
-            <h3>Stabilisani izvori za napajanje</h3>
+            <h3><a class="svc__title" href="stabilisani-izvori.html">Stabilisani izvori za napajanje<i data-icon="arrow-right"></i></a></h3>
             <p>Laboratorijski izvori stabilisanog jednosmernog napona visoke klase i DC-DC konvertor od 1200 W u SMPS tehnologiji.</p>
             <ul class="models" data-models>
-              <li data-name="Tri nezavisna izvora, vrlo visoka laboratorijska klasa">ILSI-8716</li>
-              <li data-name="Tri nezavisna izvora, digitalni pokazivači V i A">ILSI-8717</li>
-              <li data-name="Dva nezavisna izvora, vrlo visoka laboratorijska klasa">ILSI-8750 D</li>
-              <li data-name="Dva nezavisna izvora, pokazivači V i A za svaki izvor">ILSI-8752 D</li>
-              <li data-name="Srednja laboratorijska klasa">SI-05</li>
-              <li data-name="Srednja laboratorijska klasa">SI-06</li>
-              <li data-name="SMPS, velika snaga, male dimenzije, dva nezavisna izvora">DC-DC 1200 W</li>
+              <li data-name="Tri nezavisna izvora, vrlo visoka laboratorijska klasa"><a href="ilsi-8716.html">ILSI-8716</a></li>
+              <li data-name="Tri nezavisna izvora, digitalni pokazivači V i A"><a href="ilsi-8717.html">ILSI-8717</a></li>
+              <li data-name="Dva nezavisna izvora, vrlo visoka laboratorijska klasa"><a href="ilsi-8750d.html">ILSI-8750 D</a></li>
+              <li data-name="Dva nezavisna izvora, pokazivači V i A za svaki izvor"><a href="ilsi-8752d.html">ILSI-8752 D</a></li>
+              <li data-name="Srednja laboratorijska klasa"><a href="si-05.html">SI-05</a></li>
+              <li data-name="Srednja laboratorijska klasa"><a href="si-06.html">SI-06</a></li>
+              <li data-name="SMPS, velika snaga, male dimenzije, dva nezavisna izvora"><a href="dc-dc-1200w-konvertor.html">DC-DC 1200 W</a></li>
             </ul>
           </article>
 
           <article class="svc glow" data-reveal>
             <div class="svc__top"><span class="svc__icon"><i data-icon="battery"></i></span><span class="svc__code">06 modela</span></div>
-            <h3>Automatski punjači akumulatora</h3>
+            <h3><a class="svc__title" href="automatski-punjaci-akumulatora.html">Automatski punjači akumulatora<i data-icon="arrow-right"></i></a></h3>
             <p>Automatski i brzi punjači akumulatora i akumulatorskih baterija, uključujući punjenje uz napajanje potrošača na lokomotivama.</p>
             <p class="svc__award"><i data-icon="medal"></i>Srebrna medalja · Novi Sad 1996.</p>
             <ul class="models" data-models>
-              <li>APA-150</li>
-              <li>APA-154</li>
-              <li>APA-12</li>
-              <li>APA-24</li>
-              <li data-name="Punjenje akumulatora i napajanje potrošača na lokomotivama">APA-110</li>
-              <li data-name="Brzi punjač akumulatora i aku baterija">BIAP-AKU</li>
+              <li data-name="Automatski sistem rezervnog napajanja"><a href="apa-150.html">APA-150</a></li>
+              <li data-name="Punjač za viljuškare i elektrokolica"><a href="apa-154.html">APA-154</a></li>
+              <li data-name="Automatski punjač akumulatora 12 V"><a href="apa-12.html">APA-12</a></li>
+              <li data-name="Automatski punjač akumulatora 24 V"><a href="apa-24.html">APA-24</a></li>
+              <li data-name="Automatski punjač akumulatora 110 V"><a href="apa-110.html">APA-110</a></li>
+              <li data-name="Brzi punjač akumulatora i aku baterija"><a href="biap-aku.html">BIAP-AKU</a></li>
             </ul>
           </article>
 
           <article class="svc glow" data-reveal>
             <div class="svc__top"><span class="svc__icon"><i data-icon="building"></i></span><span class="svc__code">10 modela</span></div>
-            <h3>Javna stambena preduzeća</h3>
+            <h3><a class="svc__title" href="javna-stambena-preduzeca.html">Javna stambena preduzeća<i data-icon="arrow-right"></i></a></h3>
             <p>Vremenska relea, fazna i termička zaštita i stepenišni automati za instalacije stambenih zgrada.</p>
             <ul class="models" data-models>
-              <li data-name="Elektronsko vremensko rele">EVR-10 L</li>
-              <li data-name="Elektronsko vremensko rele">EVR-IL</li>
-              <li data-name="Elektronsko vremensko rele">EVR-IL 2</li>
-              <li data-name="Detektor asimetrije i prisustva faza">DAF-94 L</li>
-              <li data-name="Temperaturno zaštitno rele">TZR-220 L</li>
-              <li data-name="Kartica vremenskog relea i termičke zaštite">KVRTZ-01</li>
-              <li data-name="Kartica fazne zaštite i vremenskog relea">KFZVR</li>
-              <li data-name="Stepenišni automat">SA-920</li>
-              <li data-name="Stepenišni automat">SA-911</li>
-              <li data-name="Stepenišni automat">SA-912</li>
+              <li data-name="Elektronsko vremensko rele"><a href="evr-10l.html">EVR-10 L</a></li>
+              <li data-name="Elektronsko vremensko rele"><a href="evr-il.html">EVR-IL</a></li>
+              <li data-name="Elektronsko vremensko rele"><a href="evr-il2.html">EVR-IL 2</a></li>
+              <li data-name="Detektor asimetrije i prisustva faza"><a href="daf-94l.html">DAF-94 L</a></li>
+              <li data-name="Temperaturno zaštitno rele"><a href="tzr-220l.html">TZR-220 L</a></li>
+              <li data-name="Kartica vremenskog relea i termičke zaštite"><a href="kvrtz-01.html">KVRTZ-01</a></li>
+              <li data-name="Kartica fazne zaštite i vremenskog relea"><a href="kfzvr.html">KFZVR</a></li>
+              <li data-name="Stepenišni automat"><a href="sa-920.html">SA-920</a></li>
+              <li data-name="Stepenišni automat"><a href="sa-911.html">SA-911</a></li>
+              <li data-name="Stepenišni automat"><a href="sa-912.html">SA-912</a></li>
             </ul>
           </article>
 
           <article class="svc glow" data-reveal>
             <div class="svc__top"><span class="svc__icon"><i data-icon="timer"></i></span><span class="svc__code">19 modela</span></div>
-            <h3>Industrijski automati</h3>
+            <h3><a class="svc__title" href="industrijski-automati.html">Industrijski automati<i data-icon="arrow-right"></i></a></h3>
             <p>Mikroprocesorski i elektronski vremenski automati, detektori faza, nivometri, foto relea, zaštite i digitalni brojači.</p>
             <p class="svc__award"><i data-icon="medal"></i>Velika zlatna medalja · Novi Sad 2002.</p>
             <ul class="models" data-models>
-              <li data-name="Mikroprocesorsko vremensko rele">MC-VR</li>
-              <li data-name="Mikroprocesorski vremenski takter">MC-VT</li>
-              <li data-name="Mikroprocesorski univerzalni vremenski automat">MC-U</li>
-              <li data-name="Familija vremenskih relea">EVR</li>
-              <li data-name="Familija vremenskih taktera">EVT</li>
-              <li data-name="Familija digitalnih vremenskih taktera">DEVT</li>
-              <li data-name="Vremenska relea u kućištu IRT-8pin">IRT</li>
-              <li data-name="Familija digitalnih vremenskih relea">DEVR</li>
-              <li data-name="Elektronski nivometar tečnosti">ENM</li>
-              <li data-name="Elektronsko foto rele">EFR</li>
-              <li data-name="Detektor redosleda faza">DRF</li>
-              <li data-name="Detektor asimetrije i prisustva faza">DAF</li>
-              <li data-name="Temperaturno zaštitno rele">TZR</li>
-              <li data-name="Zaštita uređaja od podnapona">PR</li>
-              <li data-name="Zaštita uređaja od nadnapona">NR</li>
-              <li data-name="Stepenišni automat">SA-920</li>
-              <li data-name="Digitalni industrijski brojač">DBF-53</li>
-              <li data-name="Rele zvezda-trougao">RZT</li>
-              <li data-name="Rele dvoručne komande">RDK</li>
+              <li data-name="Mikroprocesorsko vremensko rele"><a href="mc-vr.html">MC-VR</a></li>
+              <li data-name="Mikroprocesorski vremenski takter"><a href="mc-vt.html">MC-VT</a></li>
+              <li data-name="Mikroprocesorski univerzalni vremenski automat"><a href="mc-u.html">MC-U</a></li>
+              <li data-name="Familija vremenskih relea"><a href="evr.html">EVR</a></li>
+              <li data-name="Familija vremenskih taktera"><a href="evt.html">EVT</a></li>
+              <li data-name="Familija digitalnih vremenskih taktera"><a href="devt.html">DEVT</a></li>
+              <li data-name="Vremenska relea u kućištu IRT-8pin"><a href="irt.html">IRT</a></li>
+              <li data-name="Familija digitalnih vremenskih relea"><a href="devr.html">DEVR</a></li>
+              <li data-name="Elektronski nivometar tečnosti"><a href="enm.html">ENM</a></li>
+              <li data-name="Elektronsko foto rele"><a href="efr.html">EFR</a></li>
+              <li data-name="Detektor redosleda faza"><a href="drf.html">DRF</a></li>
+              <li data-name="Detektor asimetrije i prisustva faza"><a href="daf.html">DAF</a></li>
+              <li data-name="Temperaturno zaštitno rele"><a href="tzr.html">TZR</a></li>
+              <li data-name="Zaštita uređaja od podnapona"><a href="pr.html">PR</a></li>
+              <li data-name="Zaštita uređaja od nadnapona"><a href="nr.html">NR</a></li>
+              <li data-name="Stepenišni automat"><a href="sa-920.html">SA-920</a></li>
+              <li data-name="Digitalni industrijski brojač"><a href="dbf-53.html">DBF-53</a></li>
+              <li data-name="Rele zvezda-trougao"><a href="rzt.html">RZT</a></li>
+              <li data-name="Rele dvoručne komande"><a href="rdk.html">RDK</a></li>
             </ul>
           </article>
 
           <article class="svc glow" data-reveal>
             <div class="svc__top"><span class="svc__icon"><i data-icon="protect"></i></span><span class="svc__code">01 model</span></div>
-            <h3>Strujna zaštita</h3>
+            <h3><a class="svc__title" href="strujna-zastita.html">Strujna zaštita<i data-icon="arrow-right"></i></a></h3>
             <p>Zaštita trofazne mreže niskog napona od dugotrajnog preopterećenja ili kratkog spoja.</p>
             <ul class="models" data-models>
-              <li data-name="Zaštita trofazne mreže niskog napona">IR-1</li>
+              <li data-name="Zaštita trofazne mreže niskog napona"><a href="ir-1.html">IR-1</a></li>
             </ul>
           </article>
 
@@ -280,7 +357,7 @@
             <div class="svc__top"><span class="svc__icon"><i data-icon="schematic"></i></span><span class="svc__code">Po zahtevu</span></div>
             <h3>Inženjering i projektovanje po zahtevu</h3>
             <p>Uređaj koji ne postoji u katalogu projektujemo i proizvodimo prema vašim zahtevima.</p>
-            <a class="svc__link" href="#kontakt">Pošaljite zahtev <i data-icon="arrow-right"></i></a>
+            <a class="svc__link" href="kontakt.html?tema=projektovanje">Pošaljite zahtev <i data-icon="arrow-right"></i></a>
           </article>
         </div>
       </div>
@@ -337,42 +414,48 @@
         </header>
 
         <div class="ind-grid">
-          <article class="ind glow" data-reveal tabindex="0">
+          <a class="ind glow" href="program-za-zeleznicu.html" data-reveal>
             <span class="ind__icon"><i data-icon="train"></i></span>
             <h3>Železnica</h3>
             <p>Pretvarači, punjači, termo relea, sirene i uređaji budnosti za lokomotive, sa atestima ŽTP-a i Zajednice JŽ.</p>
             <svg class="ind__wave" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30h10v-20h6v20h10v-20h6v20h30v-20h6v20h10v-20h6v20h30v-20h6v20h70"/></svg>
-          </article>
-          <article class="ind glow" data-reveal tabindex="0">
+          <span class="ind__more">Pogledajte program <i data-icon="arrow-right"></i></span>
+          </a>
+          <a class="ind glow" href="ingelflex.html" data-reveal>
             <span class="ind__icon"><i data-icon="pylon"></i></span>
             <h3>Elektroprivreda</h3>
             <p>Relejni automati, davači mernih vrednosti i zaštitna relea za elektroenergetske sisteme, sa atestom EPS-a „Elektroistok“.</p>
             <svg class="ind__wave" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20c12-14 22-14 34 0s22 14 34 0 22-14 34 0 22 14 34 0 22-14 34 0 22 14 30 6"/></svg>
-          </article>
-          <article class="ind glow" data-reveal tabindex="0">
+          <span class="ind__more">Pogledajte program <i data-icon="arrow-right"></i></span>
+          </a>
+          <a class="ind glow" href="javna-stambena-preduzeca.html" data-reveal>
             <span class="ind__icon"><i data-icon="building"></i></span>
             <h3>Javna stambena preduzeća</h3>
             <p>Stepenišni automati, vremenska relea i fazna i termička zaštita za instalacije stambenih zgrada.</p>
             <svg class="ind__wave" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30h20v-20h20v20h20v-20h20v20h40v-20h20v20h60"/></svg>
-          </article>
-          <article class="ind glow" data-reveal tabindex="0">
+          <span class="ind__more">Pogledajte program <i data-icon="arrow-right"></i></span>
+          </a>
+          <a class="ind glow" href="industrijski-automati.html" data-reveal>
             <span class="ind__icon"><i data-icon="robot"></i></span>
             <h3>Industrija</h3>
             <p>Vremenski automati, detektori faza, nivometri, foto relea i zaštite za upravljanje mašinama i postrojenjima.</p>
             <svg class="ind__wave" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30h40l6-20 8 26 6-16h40l6-10 6 10h88"/></svg>
-          </article>
-          <article class="ind glow" data-reveal tabindex="0">
+          <span class="ind__more">Pogledajte program <i data-icon="arrow-right"></i></span>
+          </a>
+          <a class="ind glow" href="stabilisani-izvori.html" data-reveal>
             <span class="ind__icon"><i data-icon="psu"></i></span>
             <h3>Laboratorije i servisi</h3>
             <p>Laboratorijski stabilisani izvori napajanja i brzi punjači akumulatora za razvoj, ispitivanje i održavanje.</p>
             <svg class="ind__wave" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34l20-4 20 2 20-10 20 4 20-14 20 6 20-10 20 8 20-6 20 2"/></svg>
-          </article>
-          <article class="ind glow" data-reveal tabindex="0">
+          <span class="ind__more">Pogledajte program <i data-icon="arrow-right"></i></span>
+          </a>
+          <a class="ind glow" href="strujna-zastita.html" data-reveal>
             <span class="ind__icon"><i data-icon="protect"></i></span>
             <h3>Niskonaponske mreže</h3>
             <p>Zaštita trofaznih mreža niskog napona od dugotrajnog preopterećenja i kratkog spoja.</p>
             <svg class="ind__wave" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32c30 0 40-24 70-24s40 18 60 18 40-14 70-14"/></svg>
-          </article>
+          <span class="ind__more">Pogledajte program <i data-icon="arrow-right"></i></span>
+          </a>
         </div>
       </div>
     </section>
@@ -384,6 +467,8 @@
           <p class="sec-idx" data-reveal><span>05</span>O firmi</p>
           <h2 class="sec-title" data-reveal>Elektronika iz Niša <span class="muted">od 1991. godine.</span></h2>
           <p class="about__text" data-reveal>INGEL d.o.o. je osnovan 18. februara 1991. godine kao preduzeće za projektovanje, proizvodnju i servis elektronskih uređaja. Od tada smo organizovali serijsku proizvodnju velikog broja dizajnerski i ergonomski oblikovanih uređaja prema svetskim standardima, a na međunarodno tržište izašli smo prodajom proizvoda, prezentacijama, sajmovima i katalozima.</p>
+
+          <a class="svc__link about__more" href="o-firmi.html" data-reveal>Više o firmi, nagradama i atestima <i data-icon="arrow-right"></i></a>
 
           <figure class="quote" data-reveal>
             <blockquote>„Vremenska distanca je notar naše sudbine i našeg rasta.“</blockquote>
@@ -519,48 +604,54 @@
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
+  <!-- @footer -->
   <footer class="ftr">
     <div class="container">
       <div class="ftr__top">
         <div class="ftr__brand">
           <a href="#pocetak" class="brand" aria-label="INGEL — početna">
             <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-              <rect x="7" y="7" width="18" height="18" rx="3.5"/>
-              <path d="M3 12h4M3 16h4M3 20h4M25 12h4M25 16h4M25 20h4M12 3v4M16 3v4M20 3v4M12 25v4M16 25v4M20 25v4"/>
-              <circle class="brand__dot" cx="16" cy="12.4" r="1.5"/>
-              <path class="brand__i" d="M16 15.6v5.4"/>
-            </svg>
+          <rect x="7" y="7" width="18" height="18" rx="3.5"/>
+          <path d="M3 12h4M3 16h4M3 20h4M25 12h4M25 16h4M25 20h4M12 3v4M16 3v4M20 3v4M12 25v4M16 25v4M20 25v4"/>
+          <circle class="brand__dot" cx="16" cy="12.4" r="1.5"/>
+          <path class="brand__i" d="M16 15.6v5.4"/>
+        </svg>
             <span class="brand__word">INGEL</span>
           </a>
           <p>INGEL d.o.o. Niš. Projektovanje, proizvodnja i servis profesionalne elektronike od 1991. godine.</p>
+          <p class="ftr__iso"><i data-icon="certificate"></i>ISO 9001 · IQNet, ÖQS, EVROCERT</p>
         </div>
         <nav class="ftr__cols" aria-label="Podnožje">
           <div>
             <h4>Proizvodi</h4>
             <ul>
-              <li><a href="#proizvodi">Program za železnicu</a></li>
-              <li><a href="#proizvodi">Ingelflex relejni automati</a></li>
-              <li><a href="#proizvodi">Stabilisani izvori</a></li>
-              <li><a href="#proizvodi">Punjači akumulatora</a></li>
-              <li><a href="#proizvodi">Industrijski automati</a></li>
+              <li><a href="program-za-zeleznicu.html">Program za železnicu</a></li>
+              <li><a href="ingelflex.html">Ingelflex relejni automati</a></li>
+              <li><a href="stabilisani-izvori.html">Stabilisani izvori za napajanje</a></li>
+              <li><a href="automatski-punjaci-akumulatora.html">Automatski punjači akumulatora</a></li>
+              <li><a href="javna-stambena-preduzeca.html">Javna stambena preduzeća</a></li>
+              <li><a href="industrijski-automati.html">Industrijski automati</a></li>
+              <li><a href="strujna-zastita.html">Strujna zaštita</a></li>
+              <li><a href="proizvodi.html">Svi proizvodi</a></li>
             </ul>
           </div>
           <div>
             <h4>Firma</h4>
             <ul>
-              <li><a href="#o-firmi">O firmi</a></li>
+              <li><a href="o-firmi.html">O firmi</a></li>
+              <li><a href="#tehnologija">Tehnologija</a></li>
               <li><a href="#proces">Proces</a></li>
               <li><a href="#primena">Primena</a></li>
-              <li><a href="#kontakt">Kontakt</a></li>
+              <li><a href="katalog-download.html">Katalog (PDF)</a></li>
+              <li><a href="kontakt.html">Kontakt</a></li>
             </ul>
           </div>
           <div>
             <h4>Kontakt</h4>
             <ul>
               <li>Unska 29, 18000 Niš</li>
-              <li><a href="tel:+38118571091">018/571-091</a></li>
-              <li><a href="tel:+38118571093">018/571-093 (fax)</a></li>
+              <li><a href="tel:+38118571091">018/571-091</a>, <a href="tel:+38118571092">571-092</a></li>
+              <li><a href="tel:+38118571093">018/571-093 (tel/fax)</a></li>
               <li><a href="mailto:info@ingel.biz">info@ingel.biz</a></li>
             </ul>
           </div>
@@ -568,14 +659,19 @@
       </div>
       <div class="ftr__bottom">
         <p>© 1991–<span data-year>2026</span> INGEL d.o.o. Sva prava zadržana.</p>
-        <a href="#pocetak" class="ftr__top-link">Na vrh <i data-icon="arrow-up"></i></a>
+        <a href="#" class="ftr__top-link" data-to-top>Na vrh <i data-icon="arrow-up"></i></a>
       </div>
     </div>
   </footer>
+  <!-- /@footer -->
 
+  <!-- @scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
   <script src="assets/js/ingel-chip-data.js" defer></script>
   <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/catalog-data.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <!-- /@scripts -->
 </body>
 </html>

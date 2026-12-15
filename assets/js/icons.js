@@ -149,6 +149,76 @@ window.INGEL_ICONS = {
     <path class="ac" d="M7 13l17 13 17-13"/>`,
 
   'arrow-right': `<path d="M8 24h32M30 14l10 10-10 10"/>`,
+  'arrow-left': `<path d="M40 24H8M18 14L8 24l10 10"/>`,
   'arrow-up': `<path d="M24 40V8M14 18L24 8l10 10"/>`,
+  'chevron-down': `<path d="M12 18l12 12 12-12"/>`,
   check: `<path d="M10 25l9 9 19-20"/>`,
+  plus: `<path d="M24 10v28M10 24h28"/>`,
+  close: `<path d="M13 13l22 22M35 13L13 35"/>`,
+
+  /* ---------- Katalog, pretraga, upit ---------- */
+  search: `
+    <circle cx="21" cy="21" r="13"/>
+    <path class="ac" d="M30.5 30.5L41 41"/>`,
+
+  list: `
+    <rect x="10" y="8" width="28" height="34" rx="3"/>
+    <rect class="ac" x="18" y="5" width="12" height="6" rx="1.5"/>
+    <path d="M17 21h14M17 28h14M17 35h8"/>`,
+
+  grid: `
+    <rect x="7" y="7" width="14" height="14" rx="2"/>
+    <rect x="27" y="7" width="14" height="14" rx="2"/>
+    <rect x="7" y="27" width="14" height="14" rx="2"/>
+    <rect class="ac" x="27" y="27" width="14" height="14" rx="2"/>`,
+
+  rows: `
+    <rect x="7" y="8" width="34" height="8" rx="2"/>
+    <rect class="ac" x="7" y="20" width="34" height="8" rx="2"/>
+    <rect x="7" y="32" width="34" height="8" rx="2"/>`,
+
+  download: `
+    <path class="ac" d="M24 6v25M14 21l10 10 10-10"/>
+    <path d="M8 33v7h32v-7"/>`,
+
+  doc: `
+    <path d="M12 5h17l9 9v29H12z"/>
+    <path d="M29 5v9h9"/>
+    <path class="ac" d="M17 25h14M17 31h14M17 37h8"/>`,
+
+  copy: `
+    <rect x="17" y="17" width="24" height="24" rx="3"/>
+    <path class="ac" d="M31 17v-7a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2v19a2 2 0 0 0 2 2h7"/>`,
+
+  external: `
+    <path class="ac" d="M28 8h12v12M40 8L22 26"/>
+    <path d="M34 28v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2h10"/>`,
+
+  certificate: `
+    <rect x="6" y="8" width="36" height="26" rx="2"/>
+    <path d="M13 16h22M13 22h12"/>
+    <circle class="ac" cx="33" cy="30" r="6"/>
+    <path class="ac" d="M29.5 35l-2 8 5.5-3 5.5 3-2-8"/>`,
+
+  ruler: `
+    <path d="M6 32L32 6l10 10-26 26z"/>
+    <path class="ac" d="M13 25l4 4M18 20l3 3M23 15l4 4M28 10l3 3"/>`,
+
+  bolt: `
+    <circle cx="24" cy="24" r="18"/>
+    <path class="ac" d="M26 11l-9 15h8l-3 11 10-16h-8z"/>`,
+
+  info: `
+    <circle cx="24" cy="24" r="18"/>
+    <path class="ac" d="M24 22v12"/>
+    <circle class="dot" cx="24" cy="15.5" r="1.6"/>`,
+
+  map: `
+    <path d="M6 12l11-4 14 4 11-4v28l-11 4-14-4-11 4z"/>
+    <path d="M17 8v28M31 12v28"/>
+    <circle class="ac" cx="24" cy="21" r="3"/>`,
+
+  send: `
+    <path d="M6 22L42 6 30 42l-7-14z"/>
+    <path class="ac" d="M23 28L42 6"/>`,
 };

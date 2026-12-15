@@ -1,6 +1,8 @@
 /**
- * INGEL — interakcije početne strane.
+ * INGEL — zajedničke interakcije (sve stranice) i interakcije početne strane.
  * Čist JavaScript, bez framework-a. Jedina biblioteka je lottie-web (CDN) za animaciju čipa.
+ * Svaki modul proverava da li njegov deo stranice postoji, pa se isti fajl učitava svuda.
+ * Interakcije podstranica (meni, pretraga, lista za upit, filteri) su u site.js.
  *
  * Sadržaj:
  *  1. Pomoćne funkcije
@@ -81,7 +83,8 @@
     });
   }
 
-  const DRAW_HOSTS = '.svc, .ind, .tl__item, .cinfo li, .proc__step';
+  const DRAW_HOSTS =
+    '.svc, .ind, .tl__item, .cinfo li, .proc__step, .ccard, .duo__list li, .ptile, .pcard, .pcard-hero, .pnote, .alist li, .ktoc li, .iso, .mega__progs li, .award';
 
   /** Ponovo "iscrtava" ikonice unutar elementa, potez po potez. */
   function draw(host) {
@@ -412,6 +415,9 @@
     const holder = $('[data-chip-lottie]');
     const slot = $('[data-chip-slot]');
     const hero = $('.hero');
+    const home = !!(slot && hero);
+    const megaBtn = $('[data-mega-btn]');
+    if (!chip) return { measure() {}, update() {} };
     const label = $('[data-chip-label]');
     const ring = $('[data-chip-ring]');
     const rail = $('[data-rail-el]');
@@ -466,7 +472,7 @@
       railH = window.innerHeight * 0.56;
       chip.classList.toggle('is-float', mode === 'float');
       // Oznaka sekcije se sama pojavljuje samo ako ima mesta između sadržaja i šine
-      const box = $('.hero .container').getBoundingClientRect();
+      const box = ($('.hero .container') || $('main .container') || document.body).getBoundingClientRect();
       labelRoom = document.documentElement.clientWidth - RAIL_X - DOCK / 2 - 22 - box.right;
     }
 
@@ -501,10 +507,11 @@
       const y = window.scrollY;
       const vw = document.documentElement.clientWidth;
       const vh = window.innerHeight;
-      const p = clamp(y / (hero.offsetHeight * 0.55), 0, 1);
+      // Na podstranicama nema ležišta: čip je odmah na šini (ili plutajuće dugme)
+      const p = home ? clamp(y / (hero.offsetHeight * 0.55), 0, 1) : 1;
       const e = easeInOut(p);
       const prog = clamp(y / docMax, 0, 1);
-      const sr = slot.getBoundingClientRect();
+      const sr = home ? slot.getBoundingClientRect() : null;
 
       let tx;
       let ty;
@@ -518,9 +525,9 @@
         tx = vw - 22 - ts / 2;
         ty = vh - 22 - ts / 2;
       }
-      const s = lerp(sr.width, ts, e);
-      const x = lerp(sr.left + sr.width / 2, tx, e) - s / 2;
-      const yy = lerp(sr.top + sr.height / 2, ty, e) - s / 2;
+      const s = sr ? lerp(sr.width, ts, e) : ts;
+      const x = (sr ? lerp(sr.left + sr.width / 2, tx, e) : tx) - s / 2;
+      const yy = (sr ? lerp(sr.top + sr.height / 2, ty, e) : ty) - s / 2;
       chip.style.width = `${s.toFixed(2)}px`;
       chip.style.height = `${s.toFixed(2)}px`;
       chip.style.transform = `translate3d(${x.toFixed(2)}px, ${yy.toFixed(2)}px, 0)`;
@@ -545,6 +552,7 @@
         const sec = sections[active];
         label.innerHTML = `<b>${sec.dataset.rail}</b>${sec.dataset.railLabel}`;
         navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${sec.id}`));
+        if (megaBtn && home) megaBtn.classList.toggle('is-active', sec.id === 'proizvodi');
         if (docked && mode === 'rail' && labelRoom > label.offsetWidth + 8) {
           chip.classList.add('show-label');
           clearTimeout(labelTimer);
@@ -567,8 +575,9 @@
     }
 
     chip.addEventListener('click', () => {
-      if (docked) window.scrollTo({ top: 0, behavior: smooth() });
-      else $('#proizvodi').scrollIntoView({ behavior: smooth() });
+      const target = $('#proizvodi');
+      if (docked || !target) window.scrollTo({ top: 0, behavior: smooth() });
+      else target.scrollIntoView({ behavior: smooth() });
     });
     chip.addEventListener('pointerenter', () => {
       hover = true;
@@ -578,6 +587,12 @@
       hover = false;
       runSpeed();
     });
+
+    // Podstranice: čip "sleće" na šinu pri učitavanju
+    if (!home && !reduced) {
+      chip.classList.add('is-landing');
+      chip.addEventListener('animationend', () => chip.classList.remove('is-landing'), { once: true });
+    }
 
     measure();
     update();
@@ -1021,6 +1036,19 @@
   /* ======================================================================
      9. Forma
      ====================================================================== */
+  /** mailto: adresa sa temom, modelima, porukom i podacima pošiljaoca. */
+  function mailtoFrom(form) {
+    const fd = new FormData(form);
+    const v = (k) => String(fd.get(k) || '').trim();
+    const teme = fd.getAll('tema').join(', ');
+    const head = [teme && `Tema: ${teme}`, v('modeli') && `Modeli: ${v('modeli')}`].filter(Boolean);
+    const who = [v('ime'), v('kompanija'), v('telefon') && `Tel: ${v('telefon')}`, v('email')].filter(Boolean);
+    const body = [...head, ...(head.length ? [''] : []), v('poruka'), '', '—', ...who].join('\n');
+    const to = form.dataset.mailto || 'info@ingel.biz';
+    const subject = `Upit sa sajta${teme ? ` — ${teme}` : ''}`;
+    return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
   function initForm() {
     const form = $('[data-form]');
     if (!form) return;
@@ -1054,8 +1082,29 @@
         if (form.dataset.endpoint) {
           const res = await fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) });
           if (!res.ok) throw new Error(String(res.status));
+          form.reset();
+          document.dispatchEvent(new CustomEvent('ingel:sent'));
+        } else {
+          // Bez servera upit se ne gubi: otvara se popunjen u email programu posetioca.
+          // Forma i lista za upit ostaju sačuvani dok poruka zaista ne ode.
+          window.location.href = mailtoFrom(form);
+          $('h3', done).textContent = 'Upit je pripremljen.';
+          $('p', done).textContent =
+            'Otvorili smo ga u vašem email programu. Pošaljite poruku da bismo je primili. Ako se program nije otvorio, pišite nam na info@ingel.biz.';
+          btn.disabled = false;
+          if (!$('[data-done-back]', done)) {
+            const back = document.createElement('button');
+            back.type = 'button';
+            back.className = 'btn btn--ghost btn--sm';
+            back.dataset.doneBack = '';
+            back.textContent = 'Nazad na formu';
+            back.addEventListener('click', () => {
+              done.hidden = true;
+              btn.focus();
+            });
+            done.appendChild(back);
+          }
         }
-        form.reset();
         done.hidden = false;
         draw(done);
       } catch (err) {
@@ -1135,7 +1184,10 @@
       const items = Array.from(ul.children);
       items.forEach((li, k) => {
         li.style.setProperty('--k', k);
-        if (li.dataset.name) {
+        if (!li.dataset.name) return;
+        const a = li.querySelector('a');
+        if (a) a.setAttribute('aria-label', `${a.textContent}: ${li.dataset.name}`);
+        else {
           li.tabIndex = 0;
           li.setAttribute('aria-label', `${li.textContent}: ${li.dataset.name}`);
         }
@@ -1210,7 +1262,7 @@
       if (li) show(li);
     });
     document.addEventListener('pointerout', (e) => {
-      if (cur && chipOf(e.target) === cur && !cur.contains(e.relatedTarget) && document.activeElement !== cur) hide();
+      if (cur && chipOf(e.target) === cur && !cur.contains(e.relatedTarget) && !cur.contains(document.activeElement)) hide();
     });
     document.addEventListener('focusin', (e) => {
       const li = chipOf(e.target);
@@ -1225,7 +1277,7 @@
     });
     // Fokusiran čip (tastatura, dodir) vodi opis sa sobom; prelaz mišem se gasi.
     const follow = () => {
-      if (cur && document.activeElement === cur) place();
+      if (cur && cur.contains(document.activeElement)) place();
       else hide();
     };
     window.addEventListener('scroll', follow, { passive: true });
@@ -1278,6 +1330,7 @@
   /* ======================================================================
      Pokretanje
      ====================================================================== */
+  window.INGEL = { renderIcons, draw, reduced, smooth };
   renderIcons();
   initModels();
   const updateHeader = initHeader();
